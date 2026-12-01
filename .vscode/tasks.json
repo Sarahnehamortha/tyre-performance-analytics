@@ -1,0 +1,125 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run tyre API",
+			"type": "shell",
+			"command": "C:\\Users\\sarah\\builds\\Tyre-performance-analytics\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"uvicorn",
+				"api.main:app",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8000"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run tyre dashboard",
+			"type": "shell",
+			"command": "C:\\Users\\sarah\\builds\\Tyre-performance-analytics\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"streamlit",
+				"run",
+				"dashboard/app.py",
+				"--server.address",
+				"127.0.0.1",
+				"--server.port",
+				"8501",
+				"--server.headless",
+				"true"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify tyre services",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\curl.exe",
+			"args": [
+				"-sS",
+				"-w",
+				"\\nHTTP %{http_code}\\n",
+				"http://127.0.0.1:8000/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test tyre prediction",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\curl.exe",
+			"args": [
+				"-sS",
+				"-w",
+				"\\nHTTP %{http_code}\\n",
+				"-X",
+				"POST",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{\"vehicle_type\":\"SUV\",\"tyre_type\":\"AllTerrain\",\"initial_tread_depth_mm\":8.5,\"distance_travelled_km\":30000,\"average_speed_kmh\":60,\"load_factor\":0.6,\"road_type\":\"Mixed\",\"temperature_c\":30,\"pressure_psi\":34,\"maintenance_count\":2,\"driving_style\":\"Moderate\",\"age_months\":24}",
+				"http://127.0.0.1:8000/predict"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify dashboard",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\curl.exe",
+			"args": [
+				"-sS",
+				"-o",
+				"NUL",
+				"-w",
+				"HTTP %{http_code}\\n",
+				"http://127.0.0.1:8501"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test prediction POST",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"curl.exe -sS -w \"\\nHTTP %%{http_code}\\n\" -X POST -H \"Content-Type: application/json\" -d \"{\\\"vehicle_type\\\":\\\"SUV\\\",\\\"tyre_type\\\":\\\"AllTerrain\\\",\\\"initial_tread_depth_mm\\\":8.5,\\\"distance_travelled_km\\\":30000,\\\"average_speed_kmh\\\":60,\\\"load_factor\\\":0.6,\\\"road_type\\\":\\\"Mixed\\\",\\\"temperature_c\\\":30,\\\"pressure_psi\\\":34,\\\"maintenance_count\\\":2,\\\"driving_style\\\":\\\"Moderate\\\",\\\"age_months\\\":24}\" http://127.0.0.1:8000/predict"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test prediction with file",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\curl.exe",
+			"args": [
+				"-sS",
+				"-w",
+				"\\nHTTP %{http_code}\\n",
+				"-X",
+				"POST",
+				"-H",
+				"Content-Type: application/json",
+				"--data-binary",
+				"@C:\\Users\\sarah\\.copilot\\session-state\\cc970627-17ad-4b1c-baa9-2358a44fb5f3\\files\\prediction-request.json",
+				"http://127.0.0.1:8000/predict"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
